@@ -1,0 +1,76 @@
+html,
+body,
+#game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #111827;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game canvas {
+  display: block;
+}
+
+#joystick {
+  position: fixed;
+  z-index: 10;
+  left: max(18px, env(safe-area-inset-left));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  width: 132px;
+  height: 132px;
+  border: 3px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  background: rgba(17, 24, 39, 0.52);
+  backdrop-filter: blur(4px);
+  touch-action: none;
+}
+
+#joystick-stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+#attack {
+  position: fixed;
+  z-index: 11;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(36px, env(safe-area-inset-bottom));
+  width: 118px;
+  height: 118px;
+  border: 4px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: rgba(185, 28, 28, 0.92);
+  color: white;
+  font: 800 20px system-ui, sans-serif;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+  touch-action: none;
+}
+
+#attack:active {
+  transform: scale(0.94);
+  background: rgba(220, 38, 38, 1);
+}
+
+@media (min-width: 900px) {
+  #joystick {
+    width: 150px;
+    height: 150px;
+  }
+
+  #attack {
+    width: 130px;
+    height: 130px;
+  }
+}

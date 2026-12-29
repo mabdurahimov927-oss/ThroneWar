@@ -1,0 +1,15 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Ll]ogs/
+UserSettings/
+MemoryCaptures/
+node_modules/
+dist/
+*.csproj
+*.sln
+*.user
+*.unityproj

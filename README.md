@@ -1,11 +1,13 @@
 # Throne War
 
-2D top-down, mobile-friendly **HTML5/Phaser** action game. The game supports offline PWA caching after the first successful visit.
+3D mountain-region action game for Android and desktop. The first playable map is 500 × 500 metres, uses procedural terrain, and supports offline PWA caching after the first successful visit.
 
 ## Features
 
-- Virtual joystick and attack button
-- Sword melee combat
+- Three-dimensional mountain terrain
+- Detailed procedural player and enemy warriors
+- Instanced 3D forest
+- Virtual joystick and sword attack button
 - Enemy chase and melee AI
 - Increasing enemy waves
 - Android and desktop keyboard support

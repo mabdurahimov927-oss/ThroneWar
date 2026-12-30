@@ -6,6 +6,10 @@
 
 - Three-dimensional mountain terrain
 - Detailed procedural player and enemy warriors
+- Custom hero, enemy, and castle artwork
+- Player and enemy castles at opposite map edges
+- Enemies spawn at the enemy castle
+- Hero: 100 HP, 25 damage; enemy: 50 HP, 8 damage
 - Instanced 3D forest
 - Virtual joystick and sword attack button
 - Enemy chase and melee AI

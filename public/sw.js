@@ -1,5 +1,14 @@
-const CACHE = 'throne-war-v2-3d';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'throne-war-v3-castles';
+const CORE = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './hero.png',
+  './enemy.png',
+  './qala.png',
+  './dushman_qala.png'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));

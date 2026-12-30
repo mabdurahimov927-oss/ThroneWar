@@ -4,6 +4,20 @@ import './style.css';
 const WORLD_SIZE = 500;
 const ATTACK_RANGE = 9;
 const ATTACK_COOLDOWN = 420;
+const PLAYER_CASTLE_POSITION = new THREE.Vector2(-220, 0);
+const ENEMY_CASTLE_POSITION = new THREE.Vector2(220, 0);
+
+const textureLoader = new THREE.TextureLoader();
+const [heroTexture, enemyTexture, castleTexture, enemyCastleTexture] = await Promise.all([
+  textureLoader.loadAsync('./hero.png'),
+  textureLoader.loadAsync('./enemy.png'),
+  textureLoader.loadAsync('./qala.png'),
+  textureLoader.loadAsync('./dushman_qala.png')
+]);
+
+for (const texture of [heroTexture, enemyTexture, castleTexture, enemyCastleTexture]) {
+  texture.colorSpace = THREE.SRGBColorSpace;
+}
 
 const ui = {
   joystick: document.querySelector('#joystick'),
@@ -129,60 +143,37 @@ trunks.count = treeIndex;
 crowns.count = treeIndex;
 scene.add(trunks, crowns);
 
-function makeCharacter({ blue = false, scale = 1 } = {}) {
-  const group = new THREE.Group();
-  const armorColor = blue ? 0x315fc2 : 0x8f2828;
-  const clothColor = blue ? 0x77a6ef : 0xd1a44a;
-
-  const body = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.72 * scale, 1.25 * scale, 5, 10),
-    new THREE.MeshStandardMaterial({ color: armorColor, roughness: 0.58, metalness: 0.12 })
-  );
-  body.position.y = 1.7 * scale;
-  body.castShadow = true;
-  body.receiveShadow = true;
-  group.add(body);
-
-  const head = new THREE.Mesh(
-    new THREE.SphereGeometry(0.58 * scale, 16, 12),
-    new THREE.MeshStandardMaterial({ color: 0xd9ad82, roughness: 0.72 })
-  );
-  head.position.y = 3.35 * scale;
-  head.castShadow = true;
-  group.add(head);
-
-  const helmet = new THREE.Mesh(
-    new THREE.SphereGeometry(0.64 * scale, 16, 9, 0, Math.PI * 2, 0, Math.PI * 0.58),
-    new THREE.MeshStandardMaterial({ color: 0x8a9299, roughness: 0.38, metalness: 0.75 })
-  );
-  helmet.position.y = 3.55 * scale;
-  helmet.castShadow = true;
-  group.add(helmet);
-
-  const cape = new THREE.Mesh(
-    new THREE.BoxGeometry(1.12 * scale, 1.85 * scale, 0.12 * scale),
-    new THREE.MeshStandardMaterial({ color: clothColor, roughness: 0.82, side: THREE.DoubleSide })
-  );
-  cape.position.set(0, 1.55 * scale, -0.73 * scale);
-  cape.rotation.x = -0.12;
-  cape.castShadow = true;
-  group.add(cape);
-
-  const sword = new THREE.Mesh(
-    new THREE.BoxGeometry(0.12 * scale, 2.7 * scale, 0.09 * scale),
-    new THREE.MeshStandardMaterial({ color: 0xe9eef2, roughness: 0.22, metalness: 0.9 })
-  );
-  sword.position.set(0.82 * scale, 1.55 * scale, 0.4 * scale);
-  sword.rotation.z = -0.45;
-  sword.castShadow = true;
-  group.add(sword);
-  group.userData.sword = sword;
-
-  return group;
+function makeImageSprite(texture, height) {
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: texture,
+    transparent: true,
+    alphaTest: 0.04,
+    depthWrite: false
+  }));
+  const imageAspect = texture.image.width / texture.image.height;
+  sprite.scale.set(height * imageAspect, height, 1);
+  sprite.userData.height = height;
+  return sprite;
 }
 
-const player = makeCharacter({ blue: true, scale: 1 });
-player.position.set(0, terrainHeight(0, 0), 0);
+function setSpriteOnTerrain(sprite, x, z) {
+  sprite.position.set(x, terrainHeight(x, z) + sprite.userData.height / 2, z);
+}
+
+const playerCastle = makeImageSprite(castleTexture, 30);
+setSpriteOnTerrain(playerCastle, PLAYER_CASTLE_POSITION.x, PLAYER_CASTLE_POSITION.y);
+scene.add(playerCastle);
+
+const enemyCastle = makeImageSprite(enemyCastleTexture, 30);
+setSpriteOnTerrain(enemyCastle, ENEMY_CASTLE_POSITION.x, ENEMY_CASTLE_POSITION.y);
+scene.add(enemyCastle);
+
+const player = makeImageSprite(heroTexture, 5);
+player.position.set(
+  PLAYER_CASTLE_POSITION.x + 18,
+  terrainHeight(PLAYER_CASTLE_POSITION.x + 18, PLAYER_CASTLE_POSITION.y) + player.userData.height / 2,
+  PLAYER_CASTLE_POSITION.y
+);
 scene.add(player);
 
 const enemies = [];
@@ -201,14 +192,14 @@ function spawnWave() {
   defeated = 0;
   for (let i = 0; i < count; i += 1) {
     const angle = (Math.PI * 2 * i) / count + Math.random() * 0.35;
-    const distance = 38 + Math.random() * 18;
-    const x = THREE.MathUtils.clamp(player.position.x + Math.cos(angle) * distance, -240, 240);
-    const z = THREE.MathUtils.clamp(player.position.z + Math.sin(angle) * distance, -240, 240);
+    const distance = 7 + Math.random() * 11;
+    const x = THREE.MathUtils.clamp(ENEMY_CASTLE_POSITION.x + Math.cos(angle) * distance, -240, 240);
+    const z = THREE.MathUtils.clamp(ENEMY_CASTLE_POSITION.y + Math.sin(angle) * distance, -240, 240);
 
-    const enemy = makeCharacter({ blue: false, scale: 0.9 });
-    enemy.position.set(x, terrainHeight(x, z), z);
-    enemy.userData.health = 55 + wave * 8;
-    enemy.userData.speed = 2.8 + wave * 0.18;
+    const enemy = makeImageSprite(enemyTexture, 4.5);
+    setSpriteOnTerrain(enemy, x, z);
+    enemy.userData.health = 50;
+    enemy.userData.speed = 4.5;
     enemy.userData.lastAttack = 0;
     scene.add(enemy);
     enemies.push(enemy);
@@ -264,18 +255,12 @@ function attack() {
   if (attackCooldown) return;
   attackCooldown = true;
 
-  const sword = player.userData.sword;
-  sword.rotation.z = -1.3;
-  setTimeout(() => {
-    sword.rotation.z = -0.45;
-  }, 180);
-
   for (const enemy of [...enemies]) {
     if (!enemy.parent) continue;
     const offset = enemy.position.clone().sub(player.position);
     const distance = offset.length();
     if (distance <= ATTACK_RANGE && offset.normalize().dot(playerFacing) > 0.15) {
-      enemy.userData.health -= 34;
+      enemy.userData.health -= 25;
       if (enemy.userData.health <= 0) {
         scene.remove(enemy);
         defeated += 1;
@@ -288,6 +273,20 @@ function attack() {
       }
     }
   }
+  const slash = new THREE.Mesh(
+    new THREE.TorusGeometry(5, 0.16, 6, 32, Math.PI * 0.9),
+    new THREE.MeshBasicMaterial({ color: 0xe8f5ff, transparent: true, opacity: 0.9 })
+  );
+  slash.position.copy(player.position);
+  slash.position.y = terrainHeight(player.position.x, player.position.z) + 1.2;
+  slash.rotation.x = Math.PI / 2;
+  slash.rotation.z = Math.atan2(playerFacing.z, playerFacing.x) - Math.PI / 2;
+  scene.add(slash);
+  setTimeout(() => {
+    scene.remove(slash);
+    slash.geometry.dispose();
+    slash.material.dispose();
+  }, 180);
   updateStatus();
   setTimeout(() => {
     attackCooldown = false;
@@ -324,7 +323,7 @@ function animate() {
   }
   player.position.y = THREE.MathUtils.lerp(
     player.position.y,
-    terrainHeight(player.position.x, player.position.z),
+    terrainHeight(player.position.x, player.position.z) + player.userData.height / 2,
     0.18
   );
 
@@ -351,7 +350,12 @@ function animate() {
         if (health <= 0) {
           health = 100;
           wave = 1;
-          player.position.set(0, terrainHeight(0, 0), 0);
+          const respawnX = PLAYER_CASTLE_POSITION.x + 18;
+          player.position.set(
+            respawnX,
+            terrainHeight(respawnX, PLAYER_CASTLE_POSITION.y) + player.userData.height / 2,
+            PLAYER_CASTLE_POSITION.y
+          );
           for (const item of [...enemies]) {
             if (item.parent) scene.remove(item);
           }
@@ -362,7 +366,7 @@ function animate() {
     }
     enemy.position.y = THREE.MathUtils.lerp(
       enemy.position.y,
-      terrainHeight(enemy.position.x, enemy.position.z),
+      terrainHeight(enemy.position.x, enemy.position.z) + enemy.userData.height / 2,
       0.18
     );
   }

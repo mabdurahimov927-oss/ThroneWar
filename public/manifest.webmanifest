@@ -1,7 +1,7 @@
 {
   "name": "Throne War",
   "short_name": "Throne War",
-  "description": "2D top-down offline action game",
+  "description": "Offline 3D mountain action game",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

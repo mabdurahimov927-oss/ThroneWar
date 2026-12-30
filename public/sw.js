@@ -1,4 +1,4 @@
-const CACHE = 'throne-war-v3-castles';
+const CACHE = 'throne-war-v4-landscape-archers-shop';
 const CORE = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const CORE = [
   './hero.png',
   './enemy.png',
   './qala.png',
-  './dushman_qala.png'
+  './dushman_qala.png',
+  './archer.svg'
 ];
 
 self.addEventListener('install', (event) => {

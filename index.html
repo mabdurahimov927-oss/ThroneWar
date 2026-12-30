@@ -12,10 +12,37 @@
   </head>
   <body>
     <div id="game"></div>
+    <div id="portrait-gate" hidden>
+      <div class="rotate-icon">⟳</div>
+      <strong>Telefonni buring</strong>
+      <span>Throne War faqat gorizontal ekranda ishlaydi</span>
+    </div>
+    <div id="start-screen">
+      <div class="start-card">
+        <div class="game-mark">⚔</div>
+        <h1>Throne War</h1>
+        <p id="start-message">Qal’angizni himoya qiling. Dushmanlarni yengib, tangalar to‘plang.</p>
+        <button id="start-button" type="button">Boshlash · to‘liq ekran</button>
+      </div>
+    </div>
     <div id="joystick" aria-label="Virtual joystick">
       <div id="joystick-stick"></div>
     </div>
     <button id="attack" type="button" aria-label="Qilich bilan hujum">Hujum</button>
+    <button id="workshop-button" type="button" aria-label="Ustaxonani ochish">⚒ Ustaxona</button>
+    <div id="shop-overlay" hidden>
+      <section id="shop-panel" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+        <header class="shop-header">
+          <div>
+            <p class="eyebrow">QIROLLIK USTAXONASI</p>
+            <h2 id="shop-title">Qurol va jangchilar</h2>
+          </div>
+          <button id="shop-close" type="button" aria-label="Yopish">×</button>
+        </header>
+        <div id="shop-coins"></div>
+        <div id="shop-items"></div>
+      </section>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

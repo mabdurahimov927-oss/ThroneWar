@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 500">
+  <defs>
+    <linearGradient id="steel" x2="0.8" y2="1">
+      <stop stop-color="#d9d4c4"/>
+      <stop offset=".42" stop-color="#66727a"/>
+      <stop offset="1" stop-color="#292f36"/>
+    </linearGradient>
+    <linearGradient id="cloth" x2="0" y2="1">
+      <stop stop-color="#39728b"/>
+      <stop offset="1" stop-color="#18394f"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#f6d67e"/>
+      <stop offset="1" stop-color="#9d6723"/>
+    </linearGradient>
+    <linearGradient id="leather" x2="0" y2="1">
+      <stop stop-color="#805437"/>
+      <stop offset="1" stop-color="#3d2c24"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#29231e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Boots and greaves -->
+    <path fill="#352b27" d="M92 402l53 2 3 55 25 21q7 13-7 15l-82-2q-12-5-4-18l10-25z"/>
+    <path fill="#352b27" d="M160 398l48-4 12 60 24 22q6 14-9 16l-81-1q-12-5-5-19l14-28z"/>
+    <path fill="url(#steel)" d="M92 347l68 8-8 71-66-6z"/>
+    <path fill="url(#steel)" d="M155 347l69-8 8 69-69 15z"/>
+    <path fill="none" stroke="#cda84f" stroke-width="7" d="M96 374l57 7m13-3l57-11"/>
+    <!-- Long tunic -->
+    <path fill="url(#cloth)" d="M91 191q43-32 89 0l38 156-37 33H91l-30-34z"/>
+    <path fill="url(#gold)" stroke-width="5" d="M126 202h30v170h-30z"/>
+    <path fill="none" stroke="#f1ca68" stroke-width="7" d="M81 326l136 2M91 350l129 1"/>
+    <!-- Body armor -->
+    <path fill="url(#steel)" d="M96 181q5-34 46-39 49 2 57 43l-16 115q-44 27-85 0z"/>
+    <path fill="url(#gold)" stroke-width="5" d="M140 176l15 19-15 68-15-68z"/>
+    <path fill="none" stroke="#caa252" stroke-width="5" d="M104 205l74 0m-78 20l82 0m-83 20l81 0m-78 20l73 0"/>
+    <!-- Belt -->
+    <path fill="url(#leather)" d="M79 288q70 22 141-1l7 24q-76 27-154 0z"/>
+    <path fill="url(#gold)" stroke-width="5" d="M130 291h29v25h-29z"/>
+    <!-- Left arm and drawing hand -->
+    <path fill="url(#steel)" d="M97 192q-26-6-38 15l-25 51q-5 15 11 22l20-8 31-43z"/>
+    <path fill="url(#leather)" d="M38 252l22 10-17 39q-11 13-23 2-8-9 0-22z"/>
+    <path fill="#c98f67" d="M25 289q-18-5-18 8 1 11 23 14l16-9z"/>
+    <!-- Bow arm stretched forward -->
+    <path fill="url(#steel)" d="M185 194q26-16 39 5l19 37q8 17-8 25l-26-5-37-35z"/>
+    <path fill="url(#leather)" d="M230 225l24-6 15 34q5 14-8 21-14 6-22-9z"/>
+    <path fill="#d5a077" d="M253 254q18-10 23 3 4 12-15 22l-19-9z"/>
+    <!-- Neck, face and helm -->
+    <path fill="#b87855" d="M121 133h42v47q-18 17-42 0z"/>
+    <path fill="#c98c68" d="M104 75q36-29 72 0l-4 64q-22 35-49 2z"/>
+    <path fill="none" stroke="#3b241d" stroke-width="6" d="M120 111q18 11 38 0m-32 18q11 7 22 0"/>
+    <path fill="url(#steel)" d="M96 87q-3-54 47-61 54 8 51 64l-16 9-9-33q-30 9-65 0l-1 27z"/>
+    <path fill="url(#gold)" stroke-width="5" d="M141 32l11 24-11 34-12-34z"/>
+    <path fill="#3e3027" stroke-width="5" d="M119 50q24-18 49-2l-5 9q-23-8-40 1z"/>
+    <!-- Bow, string and nocked arrow -->
+    <path fill="none" stroke="#553520" stroke-width="11" d="M248 98q75 150 0 304"/>
+    <path fill="none" stroke="#e1cf9d" stroke-width="3" d="M248 98l8 145-8 159"/>
+    <path fill="none" stroke="url(#gold)" stroke-width="8" d="M34 245h222"/>
+    <path fill="#d9dfe2" stroke="#382d23" stroke-width="4" d="M22 245l27-9v18z"/>
+    <path fill="none" stroke="#f4d276" stroke-width="5" d="M36 235l-12-10m12 30l-12 10"/>
+  </g>
+  <!-- Shield-like shoulder insignia -->
+  <path d="M95 199l24 7-5 29q-17 8-28-3z" fill="#b68a3d" stroke="#34291e" stroke-width="5"/>
+  <path d="M101 207l9 4-3 12-9-4z" fill="#e7c56d"/>
+</svg>

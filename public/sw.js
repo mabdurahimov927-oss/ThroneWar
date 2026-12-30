@@ -1,4 +1,4 @@
-const CACHE = 'throne-war-v4-landscape-archers-shop';
+const CACHE = 'throne-war-v5-animated-3d';
 const CORE = [
   './',
   './index.html',
@@ -8,7 +8,21 @@ const CORE = [
   './enemy.png',
   './qala.png',
   './dushman_qala.png',
-  './archer.svg'
+  './archer.svg',
+  './models/characters/Knight.glb',
+  './models/characters/Barbarian.glb',
+  './models/castle/wall.glb',
+  './models/castle/wall-doorway.glb',
+  './models/castle/tower-square-base.glb',
+  './models/castle/tower-square-mid.glb',
+  './models/castle/tower-square-top-roof-high.glb',
+  './models/castle/tower-square-mid-open.glb',
+  './models/castle/tower-square-top-roof.glb',
+  './models/castle/gate.glb',
+  './models/castle/door.glb',
+  './models/castle/Textures/colormap.png',
+  './models/licenses/KayKit-Adventurers-CC0.txt',
+  './models/licenses/Kenney-Castle-Kit-CC0.txt'
 ];
 
 self.addEventListener('install', (event) => {
